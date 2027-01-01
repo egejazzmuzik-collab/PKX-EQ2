@@ -43,7 +43,8 @@ private:
 
     PKXEQ2AudioProcessor& audioProcessor;
 
-    juce::Image backgroundImage;
+    juce::Label headerTitleLabel;
+    juce::Label headerSubLabel;
 
     juce::TextButton bypassButton { "BYPASS" };
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> bypassAttachment;
@@ -54,12 +55,12 @@ private:
     int lastProgramIndex = -1;
 
     std::array<BandKnobLookAndFeel, PKXEQ2AudioProcessor::NUM_BANDS> bandLookAndFeels {
-        BandKnobLookAndFeel(juce::Colour(0xff4caf50)),
-        BandKnobLookAndFeel(juce::Colour(0xff00acc1)),
-        BandKnobLookAndFeel(juce::Colour(0xffe55353)),
-        BandKnobLookAndFeel(juce::Colour(0xfff57c00)),
-        BandKnobLookAndFeel(juce::Colour(0xff8e44ad)),
-        BandKnobLookAndFeel(juce::Colour(0xffd0d3d4))
+        BandKnobLookAndFeel(juce::Colour(0xff4caf50)), // LOW
+        BandKnobLookAndFeel(juce::Colour(0xff00acc1)), // LOW-MID
+        BandKnobLookAndFeel(juce::Colour(0xffe55353)), // MID
+        BandKnobLookAndFeel(juce::Colour(0xfff57c00)), // HIGH-MID
+        BandKnobLookAndFeel(juce::Colour(0xff8e44ad)), // PRESENCE
+        BandKnobLookAndFeel(juce::Colour(0xffd0d3d4))  // HIGH
     };
 
     std::array<BandControls, PKXEQ2AudioProcessor::NUM_BANDS> bands;
