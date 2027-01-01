@@ -21,7 +21,7 @@ juce_add_plugin(PKX_EQ2
     BUNDLE_ID com.pkxaudio.pkxeq2
     PLUGIN_MANUFACTURER_CODE PKXA
     PLUGIN_CODE PEQ2
-    FORMATS VST3 AU
+    FORMATS VST3 AU Standalone
     PRODUCT_NAME "PKX-EQ2"
     DESCRIPTION "PKX Audio Parametric Equalizer"
     IS_SYNTH FALSE
