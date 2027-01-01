@@ -1,45 +1,42 @@
-
 cmake_minimum_required(VERSION 3.22)
 
-project(PKX_EQ2 VERSION 1.0.0)
-
-set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
+project(PKX_EQ2 VERSION 0.1.0)
 
 include(FetchContent)
-
 FetchContent_Declare(
-    JUCE
+    juce
     GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
-    GIT_TAG 9.0.7
+    GIT_TAG 8.0.4
 )
-
-FetchContent_MakeAvailable(JUCE)
+FetchContent_MakeAvailable(juce)
 
 juce_add_plugin(PKX_EQ2
-    COMPANY_NAME "PKX Audio"
-    BUNDLE_ID com.pkxaudio.pkxeq2
-    PLUGIN_MANUFACTURER_CODE PKXA
-    PLUGIN_CODE PEQ2
-    FORMATS VST3 AU Standalone
-    PRODUCT_NAME "PKX-EQ2"
-    DESCRIPTION "PKX Audio Parametric Equalizer"
+    COMPANY_NAME "PKX AUDIO"
     IS_SYNTH FALSE
     NEEDS_MIDI_INPUT FALSE
     NEEDS_MIDI_OUTPUT FALSE
     IS_MIDI_EFFECT FALSE
-    EDITOR_WANTS_KEYBOARD_FOCUS FALSE
-    COPY_PLUGIN_AFTER_BUILD FALSE
+    EDITOR_REQUIRES_KEYBOARD FALSE
+    COPY_PLUGIN_AFTER_BUILD TRUE
+    PLUGIN_MANUFACTURER_CODE Pkxa
+    PLUGIN_CODE Pkx2
+    FORMATS VST3 AU Standalone
+    PRODUCT_NAME "PKX-EQ2"
 )
 
 juce_generate_juce_header(PKX_EQ2)
 
+juce_add_binary_data(PKXEQ2Assets
+    SOURCES
+        PKX-EQ2.jpg
+)
+
 target_sources(PKX_EQ2
     PRIVATE
-        PluginProcessor.cpp
         PluginProcessor.h
-        PluginEditor.cpp
+        PluginProcessor.cpp
         PluginEditor.h
+        PluginEditor.cpp
 )
 
 target_compile_definitions(PKX_EQ2
@@ -51,6 +48,7 @@ target_compile_definitions(PKX_EQ2
 
 target_link_libraries(PKX_EQ2
     PRIVATE
+        PKXEQ2Assets
         juce::juce_audio_utils
         juce::juce_dsp
     PUBLIC
