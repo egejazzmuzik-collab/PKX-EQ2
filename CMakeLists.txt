@@ -27,6 +27,7 @@ juce_add_plugin(PKX_EQ2
 juce_generate_juce_header(PKX_EQ2)
 
 juce_add_binary_data(PKXEQ2Assets
+    NAMESPACE BinaryData
     SOURCES
         PKX-EQ2.jpg
 )
