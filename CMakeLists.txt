@@ -32,6 +32,8 @@ juce_add_plugin(PKX_EQ2
     COPY_PLUGIN_AFTER_BUILD FALSE
 )
 
+juce_generate_juce_header(PKX_EQ2)
+
 target_sources(PKX_EQ2
     PRIVATE
         PluginProcessor.cpp
