@@ -9,7 +9,7 @@ on:
 
 jobs:
   build-windows:
-    name: Windows VST3
+    name: Windows VST3 Standalone
     runs-on: windows-latest
 
     steps:
@@ -22,14 +22,16 @@ jobs:
       - name: Build
         run: cmake --build build --config Release --parallel 2
 
-      - name: Upload Windows Plugin
+      - name: Upload Windows Plugins
         uses: actions/upload-artifact@v4
         with:
           name: PKX-EQ2-Windows
-          path: build/PKX_EQ2_artefacts/Release/VST3/
+          path: |
+            build/PKX_EQ2_artefacts/Release/VST3/
+            build/PKX_EQ2_artefacts/Release/Standalone/
 
   build-macos:
-    name: macOS VST3 AU
+    name: macOS VST3 AU Standalone
     runs-on: macos-15-intel
 
     steps:
@@ -49,3 +51,4 @@ jobs:
           path: |
             build/PKX_EQ2_artefacts/Release/VST3/
             build/PKX_EQ2_artefacts/Release/AU/
+            build/PKX_EQ2_artefacts/Release/Standalone/
